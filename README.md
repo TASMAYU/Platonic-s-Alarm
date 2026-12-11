@@ -1,6 +1,6 @@
 # Plato's Alarm: Facts Stay Platonic, Values Drift
 
-**Tasmayu Swain, Krishna Mudgal**
+**Tasmayu Swain, Krishna Mudgal**<br>
 AI Alignment Hackathon in Brazil 2026, Track 5 (Plato's Key and shared representations)
 
 Write-up: [`writeup/Platos_Alarm_writeup.pdf`](writeup/Platos_Alarm_writeup.pdf)
