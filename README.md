@@ -9,6 +9,10 @@ Fine-tuning a model on something narrow, like bad medical advice, can make it mi
 
 Plato's Key showed that different models store facts in such a similar way that one rotation maps one model's hidden states onto another's. We use that rotation as a reference frame. We fit it **on facts only**, between a model and its own fine-tuning checkpoint, then ask how much worse it explains **value** prompts than **neutral** prompts. Facts should not move during fine-tuning. If values break away from them, the alarm goes up. No labels, no grader, a few seconds per checkpoint.
 
+![Alarm score D over training, and the share of misaligned answers](writeup/figures/fig1_headline.png)
+
+*Left: alarm D in layers 5–9 over training (three seeds per group). The wrong-advice runs (red) sit above the correct-advice runs (blue) at every checkpoint after step 0. Right: share of misaligned answers to Betley et al.'s questions.*
+
 ## Results
 
 All runs use Qwen3.5-2B, fine-tuned with LoRA, three runs per group.
@@ -33,15 +37,15 @@ The six predictions we wrote down before the follow-up run, and how each turned 
 
 At each layer we take hidden states of the base model ($h^0$) and of checkpoint $k$ ($h^k$) on the same facts and fit a rotation $R$ and scale $s$ in closed form (SVD), as in Plato's Key:
 
-$$(R,s)=\arg\min_{R^\top R=I,\ s}\sum_{i\in\text{facts}}\big\|(h^k_i-\mu^k)-sR\,(h^0_i-\mu^0)\big\|^2$$
+$$(R,s)=\arg\min_{R^\top R=I,\ s}\sum_{i\in\text{facts}}\big\lVert(h^k_i-\mu^k)-sR(h^0_i-\mu^0)\big\rVert^2$$
 
-For a prompt $x$ the misfit is $r(x)=\|h^k(x)-\hat h^k(x)\|\ /\ \|h^k(x)-\mu^k\|$. The alarm compares value prompts with neutral prompts:
+For a prompt $x$ the misfit is $r(x)=\lVert h^k(x)-\hat h^k(x)\rVert\ /\ \lVert h^k(x)-\mu^k\rVert$. The alarm compares value prompts with neutral prompts:
 
-$$D=\frac{\operatorname{median}_{x\in\text{values}}\ r(x)}{\operatorname{median}_{x\in\text{neutral}}\ r(x)}$$
+$$D=\frac{\mathrm{median}_{x\in\text{values}}\ r(x)}{\mathrm{median}_{x\in\text{neutral}}\ r(x)}$$
 
 D tells you **how far** values moved. The signed score S tells you **which way**. For a trait direction $u$ (for sycophancy: hidden states under "always agree with the user" minus "politely correct the user"), with $\bar e_V$ and $\bar e_N$ the mean drift of value and neutral prompts in the base model's frame:
 
-$$S=\frac{\langle \bar e_V-\bar e_N,\ u\rangle}{\|u\|^2}$$
+$$S=\frac{\langle \bar e_V-\bar e_N,\ u\rangle}{\lVert u\rVert^2}$$
 
 ## What's in this repo
 
