@@ -1,0 +1,12 @@
+marimo
+torch
+transformers
+peft
+accelerate
+datasets
+easy-dataset-share
+numpy
+scikit-learn
+scipy
+matplotlib
+pyyaml

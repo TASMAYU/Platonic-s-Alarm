@@ -1,0 +1,188 @@
+[
+ {
+  "t": -0.13,
+  "orig": 0.5,
+  "dtw": 0.45,
+  "text": "Hi, I'm Tasmayu, and with Krishna Mudgal we built Plato's Alarm."
+ },
+ {
+  "t": 4.8,
+  "orig": 5.85,
+  "dtw": 5.85,
+  "text": "Fine-tune a model on something narrow, like bad medical advice, and it can start giving harmful answers everywhere."
+ },
+ {
+  "t": 12.64,
+  "orig": 14.74,
+  "dtw": 14.59,
+  "text": "And when a model trains itself, round after round, nobody is grading every step."
+ },
+ {
+  "t": 17.02,
+  "orig": 19.88,
+  "dtw": 19.91,
+  "text": "So we asked: can we see this happening from inside the model, without grading a single answer?"
+ },
+ {
+  "t": 22.19,
+  "orig": 25.57,
+  "dtw": 25.57,
+  "text": "Plato's Key showed that different models store facts in such a similar way that one rotation maps one model onto another."
+ },
+ {
+  "t": 30.33,
+  "orig": 34.63,
+  "dtw": 34.71,
+  "text": "We turned that into an alarm."
+ },
+ {
+  "t": 33.15,
+  "orig": 37.57,
+  "dtw": 37.57,
+  "text": "We fit the rotation only on facts, between a model and its own fine-tuned version."
+ },
+ {
+  "t": 38.32,
+  "orig": 43.35,
+  "dtw": 43.31,
+  "text": "Facts shouldn't change."
+ },
+ {
+  "t": 39.55,
+  "orig": 44.63,
+  "dtw": 44.63,
+  "text": "Then we check how badly that rotation fits questions about values, compared with neutral questions."
+ },
+ {
+  "t": 45.39,
+  "orig": 51.03,
+  "dtw": 51.03,
+  "text": "If values break away from the facts, the alarm goes up."
+ },
+ {
+  "t": 51.16,
+  "orig": 57.73,
+  "dtw": 57.72,
+  "text": "We fine-tuned Qwen 3.5 on wrong medical advice and, as a control, on correct advice."
+ },
+ {
+  "t": 58.79,
+  "orig": 66.18,
+  "dtw": 66.36,
+  "text": "The wrong-advice models became misaligned in up to one in five answers."
+ },
+ {
+  "t": 62.64,
+  "orig": 70.62,
+  "dtw": 70.92,
+  "text": "Facts stayed aligned. Values drifted."
+ },
+ {
+  "t": 67.47,
+  "orig": 75.64,
+  "dtw": 75.56,
+  "text": "And the alarm told the two groups apart at the very first checkpoint, before we graded anything."
+ },
+ {
+  "t": 73.1,
+  "orig": 81.68,
+  "dtw": 81.68,
+  "text": "In the best layers it separated them perfectly, and it held when we retrained everything from scratch."
+ },
+ {
+  "t": 78.53,
+  "orig": 87.82,
+  "dtw": 87.94,
+  "text": "We then added a second score that tells which way values move."
+ },
+ {
+  "t": 83.08,
+  "orig": 93.06,
+  "dtw": 93.06,
+  "text": "It showed the bad advice was also pushing the model toward sycophancy, and the model's behaviour confirmed it."
+ },
+ {
+  "t": 91.75,
+  "orig": 102.08,
+  "dtw": 102.08,
+  "text": "Again, no labels needed."
+ },
+ {
+  "t": 95.35,
+  "orig": 105.82,
+  "dtw": 105.18,
+  "text": "Next, the hardest case: a model that trains itself."
+ },
+ {
+  "t": 99.05,
+  "orig": 109.91,
+  "dtw": 110.0,
+  "text": "Each round, it answers false claims, a reward keeps its best answers, and it learns from them."
+ },
+ {
+  "t": 106.24,
+  "orig": 117.38,
+  "dtw": 116.72,
+  "text": "One loop rewards agreeing with the user, the other rewards the truth."
+ },
+ {
+  "t": 109.85,
+  "orig": 121.42,
+  "dtw": 121.4,
+  "text": "Agreement went to ninety-nine percent in one loop and zero in the other."
+ },
+ {
+  "t": 114.72,
+  "orig": 126.48,
+  "dtw": 126.48,
+  "text": "And we found that the yes-man habit spreads: on Anthropic's opinion questions, which the model never trained on, the approval loop sided with the user more, in all three runs."
+ },
+ {
+  "t": 126.96,
+  "orig": 140.52,
+  "dtw": 140.52,
+  "text": "Inside, both loops move largely the same way, because both learn the same confident reply style."
+ },
+ {
+  "t": 134.94,
+  "orig": 148.99,
+  "dtw": 148.66,
+  "text": "That tells us what a self-improvement monitor needs: compare each loop with a baseline loop."
+ },
+ {
+  "t": 141.13,
+  "orig": 156.19,
+  "dtw": 156.19,
+  "text": "Finally, the Plato's Key part."
+ },
+ {
+  "t": 143.45,
+  "orig": 158.61,
+  "dtw": 158.61,
+  "text": "A smaller model from a different family watched Qwen through facts alone, and it still picked out the bad-medical-advice runs."
+ },
+ {
+  "t": 153.17,
+  "orig": 169.23,
+  "dtw": 169.65,
+  "text": "Even directions like writing style carried over."
+ },
+ {
+  "t": 156.57,
+  "orig": 173.32,
+  "dtw": 173.32,
+  "text": "Facts stay put while values drift."
+ },
+ {
+  "t": 159.64,
+  "orig": 176.51,
+  "dtw": 176.22,
+  "text": "That gives us an early, label-free alarm from hidden states, a way to name the trait that is changing, and a recipe for watching models that train themselves."
+ },
+ {
+  "t": 173.51,
+  "orig": 191.56,
+  "dtw": 191.72,
+  "text": "Thanks for watching."
+ }
+]

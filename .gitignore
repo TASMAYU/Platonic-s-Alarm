@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Plato's Alarm: models and results written by the notebooks, video frames
+platos_alarm_outputs/
+video/build/
+__marimo__/
