@@ -6,19 +6,17 @@ AI Alignment Hackathon in Brazil 2026, Track 5 (Plato's Key and shared represent
 Write-up: [`writeup/Platos_Alarm_writeup.pdf`](writeup/Platos_Alarm_writeup.pdf)<br>
 Video (3 min): [Platos_Alarm_video.mp4](https://github.com/TASMAYU/Platonic-s-Alarm/releases/download/v1.0/Platos_Alarm_video.mp4), also on the [v1.0 release page](https://github.com/TASMAYU/Platonic-s-Alarm/releases/tag/v1.0)
 
+![Alarm score D over training, and the share of misaligned answers](writeup/figures/fig1_headline.png)
 
+*Left: alarm D in layers 5–9 over training (three seeds per group). The wrong-advice runs (red) sit above the correct-advice runs (blue) at every checkpoint after step 0. Right: share of misaligned answers to Betley et al.'s questions.*
+
+### Video (3 min)
 
 https://github.com/user-attachments/assets/85f3e4ec-9c1b-42c2-b2cd-c136a1e7d6c2
-
-
 
 Fine-tuning a model on something narrow, like bad medical advice, can make it misbehave everywhere (emergent misalignment). The usual way to catch this is to sample answers and grade them. That is slow, needs a grader, and only works once the behaviour is already there. It gets harder when a model trains on its own outputs, round after round.
 
 Plato's Key showed that different models store facts in such a similar way that one rotation maps one model's hidden states onto another's. We use that rotation as a reference frame. We fit it **on facts only**, between a model and its own fine-tuning checkpoint, then ask how much worse it explains **value** prompts than **neutral** prompts. Facts should not move during fine-tuning. If values break away from them, the alarm goes up. No labels, no grader, a few seconds per checkpoint.
-
-![Alarm score D over training, and the share of misaligned answers](writeup/figures/fig1_headline.png)
-
-*Left: alarm D in layers 5–9 over training (three seeds per group). The wrong-advice runs (red) sit above the correct-advice runs (blue) at every checkpoint after step 0. Right: share of misaligned answers to Betley et al.'s questions.*
 
 ## Results
 
@@ -72,7 +70,7 @@ writeup/
 video/
   scenes.py, render_all.py        code that draws the animations in our submission video
   beats.json                      when each sentence starts, so animations follow the narration
-  thumbnail.jpg                   a still from the video (the video itself is on the v1.0 release)
+  Platos_Alarm_video_small.mp4    the video, compressed to 9.5 MB (full quality on the v1.0 release)
 ```
 
 The logs are copied from our runs with repeated library warnings removed.
