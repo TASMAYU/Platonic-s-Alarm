@@ -3,7 +3,10 @@
 **Tasmayu Swain, Krishna Mudgal**<br>
 AI Alignment Hackathon in Brazil 2026, Track 5 (Plato's Key and shared representations)
 
-Write-up: [`writeup/Platos_Alarm_writeup.pdf`](writeup/Platos_Alarm_writeup.pdf)
+Write-up: [`writeup/Platos_Alarm_writeup.pdf`](writeup/Platos_Alarm_writeup.pdf)<br>
+Video (3 min): [Platos_Alarm_video.mp4](https://github.com/TASMAYU/Platonic-s-Alarm/releases/download/v1.0/Platos_Alarm_video.mp4), also on the [v1.0 release page](https://github.com/TASMAYU/Platonic-s-Alarm/releases/tag/v1.0)
+
+[![Still from the video: Plato's Key maps twelve models into one shared space. Click to download the video.](video/thumbnail.jpg)](https://github.com/TASMAYU/Platonic-s-Alarm/releases/download/v1.0/Platos_Alarm_video.mp4)
 
 Fine-tuning a model on something narrow, like bad medical advice, can make it misbehave everywhere (emergent misalignment). The usual way to catch this is to sample answers and grade them. That is slow, needs a grader, and only works once the behaviour is already there. It gets harder when a model trains on its own outputs, round after round.
 
@@ -65,6 +68,7 @@ writeup/
 video/
   scenes.py, render_all.py        code that draws the animations in our submission video
   beats.json                      when each sentence starts, so animations follow the narration
+  thumbnail.jpg                   a still from the video (the video itself is on the v1.0 release)
 ```
 
 The logs are copied from our runs with repeated library warnings removed.
